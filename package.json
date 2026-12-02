@@ -1,0 +1,39 @@
+{
+  "name": "midotenv",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app/app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "migrate": "node database/migrate.js up",
+    "migrate:down": "node database/migrate.js down",
+    "migrate:pending": "node database/migrate.js pending",
+    "migrate:executed": "node database/migrate.js executed",
+    "seed": "node database/seed.js up",
+    "seed:down": "node database/seed.js down",
+    "seed:pending": "node database/seed.js pending",
+    "seed:executed": "node database/seed.js executed"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "kleur": "^4.1.5",
+    "mysql2": "^3.26.0",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "umzug": "^3.8.3"
+  },
+  "allowScripts": {
+    "fsevents@2.3.2": true,
+    "bcrypt@6.0.0": true
+  }
+}

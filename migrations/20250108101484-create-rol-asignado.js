@@ -1,0 +1,46 @@
+import { Sequelize } from 'sequelize';
+
+export async function up({ context: queryInterface }) {
+  await queryInterface.createTable('rolesasignados', {
+    idra: {
+      allowNull: false,
+      autoIncrement: true,
+      primaryKey: true,
+      type: Sequelize.INTEGER,
+    },
+    dni_persona: {
+      type: Sequelize.STRING,
+      references: {
+        model: {
+          tableName: 'personas',
+        },
+        key: 'dni',
+      },
+      allowNull: false,
+      // onUpdate: 'CASCADE', // Opcional: Define qué sucede al actualizar/eliminar
+      // onDelete: 'CASCADE'
+    },
+    id_rol: {
+      type: Sequelize.INTEGER,
+      references: {
+        model: {
+          tableName: 'roles',
+        },
+        key: 'id',
+      },
+      allowNull: false,
+    },
+    // createdAt: {
+    //   allowNull: false,
+    //   type: Sequelize.DATE
+    // },
+    // updatedAt: {
+    //   allowNull: false,
+    //   type: Sequelize.DATE
+    // }
+  });
+}
+
+export async function down({ context: queryInterface }) {
+  await queryInterface.dropTable('rolesasignados');
+}
